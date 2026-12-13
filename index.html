@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- A fictional support help centre using AI Connect and a read-only MCP article search. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <title>AssistDesk — Support, made easier</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.22/dist/aiconnect-elements.js" defer></script>
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f6f8fc; color: #14213d; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: auto; padding: 22px 28px; }
+      .brand { display: flex; gap: 11px; align-items: center; color: #14213d; text-decoration: none; font-size: 18px; font-weight: 750; }
+      .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: white; background: #4263eb; font-weight: 800; }
+      .status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #53627e; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #22a06b; }
+      main { max-width: 1120px; margin: 0 auto; padding: 55px 28px 76px; }
+      .hero { max-width: 720px; margin: 0 auto 38px; text-align: center; }
+      .eyebrow { margin: 0 0 14px; color: #4263eb; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 800; }
+      h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); letter-spacing: -.045em; line-height: 1.02; }
+      .intro { margin: 18px auto 0; color: #62708a; font-size: 18px; line-height: 1.6; }
+      .content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 22px; align-items: start; }
+      .card { padding: 26px; border: 1px solid #e3e9f3; border-radius: 20px; background: white; box-shadow: 0 12px 32px #25365b0a; }
+      .card h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+      .card-copy { margin: 8px 0 0; color: #6b7890; font-size: 14px; line-height: 1.55; }
+      .topic-list { display: grid; gap: 10px; margin-top: 22px; }
+      .topic { display: flex; gap: 13px; align-items: center; padding: 14px; border: 1px solid #edf0f6; border-radius: 13px; background: #fbfcff; }
+      .topic-icon { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 12px; background: #edf1ff; color: #4263eb; font-size: 17px; }
+      .topic strong { display: block; font-size: 14px; }
+      .topic span { display: block; margin-top: 3px; color: #7a879d; font-size: 12px; }
+      .assistant { border-color: #dbe3ff; }
+      .assistant-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .badge { padding: 6px 9px; border-radius: 999px; background: #edf1ff; color: #3452d1; font-size: 11px; font-weight: 750; white-space: nowrap; }
+      aiconnect-chat { display: block; margin-top: 19px; --aic-inline-height: 490px; }
+      .privacy { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 13px; border-radius: 12px; background: #f3f6fc; color: #60708b; font-size: 12px; line-height: 1.5; }
+      .privacy b { color: #34415b; }
+      footer { max-width: 1120px; margin: 0 auto; padding: 0 28px 30px; color: #8994a8; text-align: center; font-size: 12px; }
+      @media (max-width: 760px) { .topbar { padding: 18px 20px; } main { padding: 36px 18px 50px; } .content { grid-template-columns: 1fr; } .status { font-size: 11px; } .card { padding: 21px; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AssistDesk home"><span class="brand-mark" aria-hidden="true">A</span>AssistDesk</a>
+      <div class="status"><span class="dot" aria-hidden="true"></span>Demo help centre</div>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">A practical AI Connect demo</p>
+        <h1 id="page-title">Support, made easier.</h1>
+        <p class="intro">Find a clear next step from a small library of help articles. Ask the assistant in your own words.</p>
+      </section>
+      <section class="content" aria-label="Help centre and assistant">
+        <article class="card">
+          <h2>Popular help topics</h2>
+          <p class="card-copy">Start with a common question. The assistant searches these same demo articles.</p>
+          <div class="topic-list">
+            <div class="topic"><span class="topic-icon" aria-hidden="true">↗</span><div><strong>Sign-in and password reset</strong><span>Account access basics</span></div></div>
+            <div class="topic"><span class="topic-icon" aria-hidden="true">⌁</span><div><strong>Wi-Fi and network access</strong><span>Simple connection checks</span></div></div>
+            <div class="topic"><span class="topic-icon" aria-hidden="true">⌂</span><div><strong>Remote access</strong><span>Stay safe while working remotely</span></div></div>
+            <div class="topic"><span class="topic-icon" aria-hidden="true">▧</span><div><strong>Software requests</strong><span>Use your organisation’s approved process</span></div></div>
+          </div>
+        </article>
+        <article class="card assistant">
+          <div class="assistant-head"><h2>Ask AssistDesk</h2><span class="badge">READ-ONLY SEARCH</span></div>
+          <p class="card-copy">The assistant looks up public help articles and suggests next steps.</p>
+          <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Support assistant" credit
+            system="You are the AssistDesk demo assistant. Search the public help articles before answering. Use only the returned articles as support policy. Give concise steps and name the article you used. This demo has no access to accounts, tickets, devices, or private records. If a question needs account-specific help, say to contact the organisation's verified help desk. Never ask for passwords, one-time codes, payment information, or private identifiers. Answer in the visitor's language."
+            suggestions='["I can’t sign in", "My Wi-Fi keeps disconnecting", "How do I request software?"]'
+            tool-labels='{"search_help_articles":"Searching help articles"}'></aiconnect-chat>
+          <div class="privacy"><span aria-hidden="true">🔒</span><div><b>Privacy note:</b> This demo uses fictional articles only. Don’t enter passwords, verification codes, ticket numbers, or personal information.</div></div>
+        </article>
+      </section>
+    </main>
+    <footer>Built with AI Connect, an open-source SDK by TensorPass. The assistant uses your connected AI account.</footer>
+  </body>
+</html>
